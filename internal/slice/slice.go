@@ -1,6 +1,8 @@
 package slice
 
 import (
+	"slices"
+
 	"github.com/daverichards00/adventofcode/internal/maths"
 	"golang.org/x/exp/constraints"
 	"slices"
@@ -20,6 +22,15 @@ func Combinations[T any](s []T) [][]T {
 		}
 	}
 	return r
+}
+
+func ContainsAll[T comparable](s, v []T) bool {
+	for _, vv := range v {
+		if !slices.Contains(s, vv) {
+			return false
+		}
+	}
+	return true
 }
 
 func Filter[T any](s []T, f func(T) bool) []T {
