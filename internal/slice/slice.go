@@ -5,7 +5,6 @@ import (
 
 	"github.com/daverichards00/adventofcode/internal/maths"
 	"golang.org/x/exp/constraints"
-	"slices"
 )
 
 func Combinations[T any](s []T) [][]T {
