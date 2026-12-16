@@ -13,6 +13,21 @@ func DigitsToInt(digits []int) int {
 	return i
 }
 
+func IntToDigits(i int) []int {
+	if i < 0 {
+		panic("negative int not supported")
+	}
+	if i == 0 {
+		return []int{0}
+	}
+	var digits []int
+	for i > 0 {
+		digits = append([]int{i % 10}, digits...)
+		i /= 10
+	}
+	return digits
+}
+
 func DigitsToStr(digits []int) string {
 	str := make([]byte, len(digits))
 	for i := range digits {
